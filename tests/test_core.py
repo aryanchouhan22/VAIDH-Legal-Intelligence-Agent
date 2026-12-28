@@ -44,7 +44,9 @@ class CoreTests(unittest.TestCase):
         self.assertEqual([f["value"] for f in self.s.recall("arjun", "A")], ["new"])
         self.s.forget("arjun", "A", "k")
         self.assertFalse(put("new", "v2"))
-        self.assertEqual(Store(self.path).recall("arjun", "A"), [])
+        reopened = Store(self.path)
+        self.assertEqual(reopened.recall("arjun", "A"), [])
+        reopened.db.close()
 
     def test_changed_source_voids_approval(self):
         self.s.approve("nisha", "t1", {"due": "d1"}, ["src"])
