@@ -21,7 +21,7 @@ class LLM:
             os.environ["LLM_BASE_URL"].rstrip("/") + "/chat/completions",
             json.dumps({"model": self.model, "messages": messages,
                         "temperature": 0}).encode(),
-            {"Content-Type": "application/json",
+            {"User-Agent": "vaidh-agent", "Content-Type": "application/json",
              "Authorization": "Bearer " + os.environ["LLM_API_KEY"]})
         with urllib.request.urlopen(req, timeout=60) as r:
             body = json.load(r)
