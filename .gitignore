@@ -1,0 +1,5 @@
+__pycache__/
+*.db
+.env
+VAIDH_Agentic_AI_Data_230/
+results/
